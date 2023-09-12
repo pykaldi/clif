@@ -88,6 +88,7 @@ setuptools.setup(
             libraries=['protobuf'],
             ),
         ],
+    python_requires='>=2.7, >=3.4',
     install_requires=[
         'setuptools>=18.5',
         'pyparsing>=2.2.0',
