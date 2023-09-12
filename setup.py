@@ -26,7 +26,9 @@ except ImportError:
   import setuptools
 
 py_version = platform.python_version_tuple()
-if py_version < ('2', '7') or py_version[0] == '3' and py_version < ('3', '4'):
+# BM: disabled the Python 3.4 check, since the string comparison won't work for 3.10 and 3.11
+# because ('3', '11') < ('3', '4') = True
+if py_version < ('2', '7'): #or py_version[0] == '3' and py_version < ('3', '4'): 
   raise RuntimeError('Python version 2.7 or 3.4+ required')
 
 if not os.path.exists('clif/protos/ast_pb2.py'):
@@ -106,6 +108,11 @@ setuptools.setup(
         'Programming Language :: Python :: 3.4',
         'Programming Language :: Python :: 3.5',
         'Programming Language :: Python :: 3.6',
+        'Programming Language :: Python :: 3.7',
+        'Programming Language :: Python :: 3.8',
+        'Programming Language :: Python :: 3.9',
+        'Programming Language :: Python :: 3.10',
+        'Programming Language :: Python :: 3.11',
         'Programming Language :: Python :: Implementation :: CPython',
         'Topic :: Software Development :: Code Generators',
         ],
