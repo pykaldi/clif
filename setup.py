@@ -16,7 +16,6 @@
 
 import glob
 import os
-import platform
 # pylint: disable=g-import-not-at-top
 try:
   import setuptools
@@ -24,12 +23,6 @@ except ImportError:
   from ez_setup import use_setuptools
   use_setuptools()
   import setuptools
-
-py_version = platform.python_version_tuple()
-# BM: disabled the Python 3.4 check, since the string comparison won't work for 3.10 and 3.11
-# because ('3', '11') < ('3', '4') = True
-if py_version < ('2', '7'): #or py_version[0] == '3' and py_version < ('3', '4'): 
-  raise RuntimeError('Python version 2.7 or 3.4+ required')
 
 if not os.path.exists('clif/protos/ast_pb2.py'):
   raise RuntimeError('clif/protos/ast_pb2.py not found. See INSTALL.sh.')
